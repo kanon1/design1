@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&family=Nunito:wght@400;600;700&display=swap');
+
+:root{
+  --lilac-deep:   #8b7bb8;
+  --lilac:        #a99bd6;
+  --lilac-soft:   #c9bfe8;
+  --lilac-pale:   #e9e3f7;
+  --lilac-mist:   #f4f1fb;
+  --silver:       #dcd6ea;
+  --white-glow:   #ffffff;
+  --ink:          #4a4266;
+  --ink-soft:     #6f6690;
+  --gold-accent:  #cdbf8f;
+}
+
+#beon-fnplayer {
+    height: 16px;
+    width: 98%;
+    display: flex;
+    align-items: center;
+    background-color: #c9bfe8;
+    margin: 2px;
+}
+
+#fnplayer-play {
+    border: 0;
+    background: transparent;
+    box-sizing: border-box;
+    width: 0;
+    height: 10px;
+    border-color: transparent transparent transparent #fefefe;
+    transition: 100ms all ease;
+    cursor: pointer;
+    border-style: solid;
+    border-width: 5px 0 5px 10px;
+}
+
+#fnplayer-stop {
+    border: 0;
+    background: #fefefe;
+    height: 10px;
+    width: 10px;
+    cursor: pointer;
+    padding: 0;
+}
+
+#fnplayer-volume-mask {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 30px 0 0;
+    border-color: #c9bfe8 transparent transparent transparent;
+    position: absolute;
+}
+
+#fnplayer-volume-inner {
+    width: 100%;
+    background-color: #333333;
+    height: 10px;
+    background-color: #ffffff;
+    border: 1px solid #ece5ff;
+}
+
+/* ---------- фон страницы ---------- */
+body{
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,.6) 0, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255,255,255,.5) 0, transparent 40%),
+    linear-gradient(160deg, var(--lilac-mist) 0%, var(--lilac-pale) 45%, var(--silver) 100%) !important;
+  background-attachment: fixed !important;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+}
+
+/* ---------- шапка / навбар ---------- */
+.navbar{
+  background: linear-gradient(180deg, #ffffff, var(--lilac-mist)) !important;
+  border-bottom: 2px solid var(--lilac-soft) !important;
+  box-shadow: 0 2px 14px rgba(139,123,184,.25) !important;
+}
+.navbar a, .navbar .my-menu{
+  color: var(--ink) !important;
+}
+.navbar a:hover{
+  color: var(--lilac-deep) !important;
+}
+
+/* ---------- общий контейнер контента ---------- */
+.content, #app{
+  position: relative;
+}
+
+/* ---------- карточка записи (пост) ---------- */
+.post-content{
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(244,241,251,.92)) !important;
+  border: 1px solid var(--lilac-soft) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 6px 20px rgba(139,123,184,.18),
+    inset 0 0 0 3px rgba(255,255,255,.6) !important;
+  padding: 14px 16px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* тонкая жемчужная рамка-кружево по углам карточки */
+.post-content::before{
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(139,123,184,.35);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* декоративное сердечко в углу каждой записи */
+.post-content::after{
+  content: "❖";
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  color: var(--lilac-soft);
+  font-size: 15px;
+  opacity: .8;
+}
+
+/* ---------- заголовок записи ---------- */
+.post-header{
+  border-bottom: 1px solid var(--lilac-pale);
+  padding-bottom: 6px;
+  margin-bottom: 8px !important;
+}
+.post-title{
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.7rem;
+  color: var(--lilac-deep) !important;
+  letter-spacing: .5px;
+  text-decoration: none !important;
+}
+.post-title:hover{
+  color: var(--ink) !important;
+}
+.post-title-user{
+  font-family: 'Marck Script', cursive;
+  font-size: 1.15rem;
+  color: var(--ink-soft) !important;
+  text-decoration: none !important;
+}
+
+/* ---------- дата-разделитель между записями ---------- */
+.datebg{
+  background: linear-gradient(90deg, transparent, var(--lilac-soft), transparent) !important;
+  color: var(--white-glow) !important;
+  text-align: center;
+  font-family: 'Marck Script', cursive;
+  font-size: 1.1rem;
+  padding: 6px 0 !important;
+  margin: 18px 0 !important;
+  border-radius: 999px;
+  text-shadow: 0 1px 2px rgba(74,66,102,.4);
+}
+
+/* ---------- аватар и подпись ---------- */
+.post-avatar img{
+  border-radius: 50%;
+  border: 3px solid var(--white-glow);
+  box-shadow: 0 0 0 2px var(--lilac-soft), 0 4px 10px rgba(139,123,184,.35);
+}
+.post-avatar .sign{
+  font-family: 'Marck Script', cursive;
+  color: var(--lilac-deep);
+  font-size: .85rem;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ---------- текст записи ---------- */
+.post-text{
+  line-height: 1.65;
+  color: var(--ink);
+}
+.post-text i{ color: var(--ink-soft); }
+.post-text strong{ color: var(--lilac-deep); }
+
+/* ссылки внутри записей */
+.post-text a, .content a.user, a.blog{
+  color: var(--lilac-deep) !important;
+  border-bottom: 1px dotted var(--lilac);
+  text-decoration: none !important;
+}
+.post-text a:hover, .content a.user:hover, a.blog:hover{
+  color: var(--ink) !important;
+  border-bottom-style: solid;
+}
+
+/* картинки внутри постов — мягкая рамка */
+.imagewrapper img{
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(139,123,184,.25);
+  border: 2px solid #fff;
+}
+
+/* спойлер "подробнее" */
+a[onclick*="showSpoiler"]{
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 12px;
+  background: var(--lilac-pale) !important;
+  border-radius: 999px;
+  color: var(--lilac-deep) !important;
+  border: 1px solid var(--lilac-soft);
+  text-decoration: none !important;
+  font-size: .85rem;
+}
+a[onclick*="showSpoiler"]:hover{
+  background: var(--lilac-soft) !important;
+  color: #fff !important;
+}
+
+/* ---------- панель лайков / комментариев / опций ---------- */
+.post-opt{
+  border-top: 1px dashed var(--lilac-pale);
+  padding-top: 8px !important;
+  margin-top: 10px !important;
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+.post-likes-count, .comments_count a{
+  color: var(--lilac-deep) !important;
+}
+.post-likes-count i.fa-heart{
+  color: #d99bb0;
+}
+
+/* ---------- боковое меню ---------- */
+.left-menu{
+  background: linear-gradient(180deg, #fff, var(--lilac-mist)) !important;
+  border: 1px solid var(--lilac-soft) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(139,123,184,.15) !important;
+  padding: 10px !important;
+}
+.left-menu-text{
+  color: var(--ink) !important;
+}
+.left-menu h3.left-menu-text{
+  background: var(--lilac-soft) !important;
+  color: #fff !important;
+  border-radius: 10px;
+  padding: 6px 10px !important;
+  font-family: 'Marck Script', cursive;
+  font-size: 1.1rem;
+}
+
+/* ---------- поле создания записи ---------- */
+#newpostform, .textareabg{
+  background: linear-gradient(180deg, #fff, var(--lilac-mist)) !important;
+  border: 1px solid var(--lilac-soft) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(139,123,184,.18) !important;
+  padding: 14px !important;
+}
+#newpostform input[type="text"],
+#newpostform textarea{
+  border: 1px solid var(--lilac-soft) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+}
+#newpostform input[type="text"]:focus,
+#newpostform textarea:focus{
+  outline: none !important;
+  border-color: var(--lilac-deep) !important;
+  box-shadow: 0 0 0 3px rgba(169,155,214,.25) !important;
+}
+
+/* ---------- кнопки ---------- */
+.btn-primary{
+  background: linear-gradient(180deg, var(--lilac), var(--lilac-deep)) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: 0 3px 10px rgba(139,123,184,.35) !important;
+}
+.btn-primary:hover{
+  background: var(--lilac-deep) !important;
+}
+.btn-secondary{
+  background: #fff !important;
+  color: var(--lilac-deep) !important;
+  border: 1px solid var(--lilac-soft) !important;
+  border-radius: 999px !important;
+}
+.btn-secondary:hover{
+  background: var(--lilac-pale) !important;
+}
+
+/* ---------- заголовок общего блога / счётчик записей ---------- */
+.blog_total_counter h2{
+  font-family: 'Great Vibes', cursive;
+  color: var(--lilac-deep);
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* ---------- скроллбар ---------- */
+::-webkit-scrollbar{ width: 10px; height: 10px; }
+::-webkit-scrollbar-track{ background: var(--lilac-mist); }
+::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg, var(--lilac-soft), var(--lilac-deep));
+  border-radius: 999px;
+}
+
+/* ---------- выделение текста мышью ---------- */
+::selection{
+  background: var(--lilac-soft);
+  color: #fff;
+}
